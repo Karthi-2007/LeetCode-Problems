@@ -1,12 +1,12 @@
 class NumArray {
-  int[] num;
+    int[] num;
     public NumArray(int[] nums) {
         num = nums;
     }
     
     public int sumRange(int left, int right) {
-        int sum =0;
-        for(int i = left;i <= right ; i++){
+        int sum = 0;
+        for(int i=left;i<=right;i++){
             sum += num[i];
         }
         return sum;
