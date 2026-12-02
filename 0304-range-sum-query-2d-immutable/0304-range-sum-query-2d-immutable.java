@@ -1,7 +1,12 @@
 class NumMatrix {
      int[][] mat;
     public NumMatrix(int[][] matrix) {
-         mat = matrix;
+         mat = new int[matrix.length][matrix[0].length];
+         for(int i=0;i<matrix.length;i++){
+            for(int j=0;j<matrix[0].length;j++){
+                mat[i][j] = matrix[i][j];
+            }
+         }
     }
     
     public int sumRegion(int row1, int col1, int row2, int col2) {
