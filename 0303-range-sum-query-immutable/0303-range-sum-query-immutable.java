@@ -1,15 +1,16 @@
 class NumArray {
     int[] num;
     public NumArray(int[] nums) {
-        num = nums;
+        num = new int[nums.length+1];
+        num[0] = 0;
+        for(int i=1;i<=nums.length;i++){
+            num[i] = num[i-1] + nums[i-1];
+        }
     }
     
     public int sumRange(int left, int right) {
-        int sum = 0;
-        for(int i=left;i<=right;i++){
-            sum += num[i];
-        }
-        return sum;
+        
+        return num[right+1] - num[left];
     }
 }
 
