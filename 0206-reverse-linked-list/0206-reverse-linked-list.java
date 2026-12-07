@@ -10,15 +10,16 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        ListNode previous = null;
-        ListNode current = head;
-        while(current != null){
-            ListNode Next = current.next;
-            current.next = previous;
-            previous = current;
-            current = Next;
+        ListNode pre = null;
+        ListNode cur = head;
+        while(cur != null){
+            ListNode Next = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = Next;
         }
-        head = previous;
+
+        head = pre;
         return head;
     }
 }
