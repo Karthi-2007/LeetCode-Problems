@@ -14,16 +14,16 @@
  * }
  */
 class Solution {
-    public boolean validate(TreeNode root ,long min,long max){
+    public boolean validate(TreeNode root , long MIN , long MAX){
         if(root == null){
             return true;
         }
 
-        if(root.val <= min || root.val >= max){
+        if(root.val <= MIN || root.val >= MAX){
             return false;
         }
 
-        return validate(root.left , min ,root.val) && validate(root.right , root.val , max);
+        return validate(root.left , MIN , root.val) && validate(root.right , root.val , MAX);
     }
     public boolean isValidBST(TreeNode root) {
         return validate(root,Long.MIN_VALUE,Long.MAX_VALUE);
