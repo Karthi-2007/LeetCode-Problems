@@ -1,16 +1,17 @@
 class Solution {
     public boolean canConstruct(String ransomNote, String magazine) {
-      Map<Character,Integer> m=new HashMap<>();
-      for(char ch: magazine.toCharArray()){
-        m.put(ch,m.getOrDefault(ch,0)+1);
-      }
-
-      for(char c: ransomNote.toCharArray()){
-        if(!m.containsKey(c) || m.get(c)==0){
-            return false;
+        HashMap<Character,Integer> map = new HashMap<>();
+        for(int i=0;i<magazine.length();i++){
+            char ch = magazine.charAt(i);
+            map.put(ch,map.getOrDefault(ch,0)+1);
         }
-        m.put(c,m.get(c)-1);
-      }
-      return true;
+
+        for(int i=0;i<ransomNote.length();i++){
+            if(!map.containsKey(ransomNote.charAt(i)) || map.get(ransomNote.charAt(i)) == 0){
+                return false;
+            }
+            map.put(ransomNote.charAt(i),map.get(ransomNote.charAt(i))-1);
+        }
+        return true;
     }
 }
